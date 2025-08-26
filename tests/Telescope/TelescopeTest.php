@@ -42,9 +42,9 @@ class TelescopeTest extends FeatureTestCase
             $this->count++;
         });
 
-        $this->app->get('db')->table('telescope_entries')->count();
+        $this->app->get('db')->table('nxt.telescope_entries')->count();
 
-        $this->app->get('db')->table('telescope_entries')->count();
+        $this->app->get('db')->table('nxt.telescope_entries')->count();
 
         $this->assertSame(2, $this->count);
     }
@@ -61,15 +61,15 @@ class TelescopeTest extends FeatureTestCase
             }
         });
 
-        $this->app->get('db')->table('telescope_entries')->count();
+        $this->app->get('db')->table('nxt.telescope_entries')->count();
 
         $this->assertCount(1, Telescope::$entriesQueue);
 
-        $this->app->get('db')->table('telescope_entries')->count();
+        $this->app->get('db')->table('nxt.telescope_entries')->count();
 
         $this->assertCount(0, Telescope::$entriesQueue);
 
-        $this->app->get('db')->table('telescope_entries')->count();
+        $this->app->get('db')->table('nxt.telescope_entries')->count();
 
         $this->assertCount(1, Telescope::$entriesQueue);
     }
@@ -88,9 +88,9 @@ class TelescopeTest extends FeatureTestCase
             $this->count += count($entries);
         });
 
-        $this->app->get('db')->table('telescope_entries')->count();
+        $this->app->get('db')->table('nxt.telescope_entries')->count();
 
-        $this->app->get('db')->table('telescope_entries')->count();
+        $this->app->get('db')->table('nxt.telescope_entries')->count();
 
         $this->assertSame(0, $this->count);
 

@@ -15,7 +15,7 @@ class EntryModel extends Model
      *
      * @var string
      */
-    protected $table = 'telescope_entries';
+    protected $table = 'nxt.telescope_entries';
 
     /**
      * The name of the "updated at" column.
@@ -123,9 +123,9 @@ class EntryModel extends Model
             }
 
             return $query->whereIn('uuid', function ($query) use ($tags) {
-                $query->select('entry_uuid')->from('telescope_entries_tags')
+                $query->select('entry_uuid')->from('nxt.telescope_entries_tags')
                     ->whereIn('entry_uuid', function ($query) use ($tags) {
-                        $query->select('entry_uuid')->from('telescope_entries_tags')->whereIn('tag', $tags->all());
+                        $query->select('entry_uuid')->from('nxt.telescope_entries_tags')->whereIn('tag', $tags->all());
                     });
             });
         });

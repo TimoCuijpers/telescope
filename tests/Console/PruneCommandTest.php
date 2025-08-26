@@ -15,9 +15,9 @@ class PruneCommandTest extends FeatureTestCase
 
         $this->artisan('telescope:prune')->expectsOutput('1 entries pruned.');
 
-        $this->assertDatabaseHas('telescope_entries', ['uuid' => $recent->uuid]);
+        $this->assertDatabaseHas('nxt.telescope_entries', ['uuid' => $recent->uuid]);
 
-        $this->assertDatabaseMissing('telescope_entries', ['uuid' => $old->uuid]);
+        $this->assertDatabaseMissing('nxt.telescope_entries', ['uuid' => $old->uuid]);
     }
 
     public function test_prune_command_can_vary_hours()
@@ -28,6 +28,6 @@ class PruneCommandTest extends FeatureTestCase
 
         $this->artisan('telescope:prune', ['--hours' => 4])->expectsOutput('1 entries pruned.');
 
-        $this->assertDatabaseMissing('telescope_entries', ['uuid' => $recent->uuid]);
+        $this->assertDatabaseMissing('nxt.telescope_entries', ['uuid' => $recent->uuid]);
     }
 }

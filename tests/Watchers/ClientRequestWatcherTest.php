@@ -33,7 +33,7 @@ class ClientRequestWatcherTest extends FeatureTestCase
         Http::withHeaders(['Accept-Language' => 'nl_BE'])->get('https://laravel.com/foo/bar');
 
         $entry = $this->loadTelescopeEntries()->first();
-        $tags = DB::table('telescope_entries_tags')
+        $tags = DB::table('nxt.telescope_entries_tags')
             ->where('entry_uuid', $entry->getKey())
             ->pluck('tag')
             ->all();
@@ -59,7 +59,7 @@ class ClientRequestWatcherTest extends FeatureTestCase
         Http::withoutRedirecting()->get('https://laravel.com');
 
         $entry = $this->loadTelescopeEntries()->first();
-        $tags = DB::table('telescope_entries_tags')
+        $tags = DB::table('nxt.telescope_entries_tags')
             ->where('entry_uuid', $entry->getKey())
             ->pluck('tag')
             ->all();
@@ -94,7 +94,7 @@ class ClientRequestWatcherTest extends FeatureTestCase
         Http::get('https://laravel.com');
 
         $entry = $this->loadTelescopeEntries()->first();
-        $tags = DB::table('telescope_entries_tags')
+        $tags = DB::table('nxt.telescope_entries_tags')
             ->where('entry_uuid', $entry->getKey())
             ->pluck('tag')
             ->all();

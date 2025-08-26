@@ -13,7 +13,7 @@ class ClearCommandTest extends FeatureTestCase
     {
         EntryModelFactory::new()->create();
 
-        DB::table('telescope_monitoring')->insert([
+        DB::table('nxt.telescope_monitoring')->insert([
             ['tag' => 'one'],
             ['tag' => 'two'],
         ]);
@@ -21,6 +21,6 @@ class ClearCommandTest extends FeatureTestCase
         $this->artisan('telescope:clear');
 
         $this->assertSame(0, EntryModel::query()->count());
-        $this->assertSame(0, DB::table('telescope_monitoring')->count());
+        $this->assertSame(0, DB::table('nxt.telescope_monitoring')->count());
     }
 }

@@ -33,7 +33,7 @@ class MailWatcherTest extends FeatureTestCase
 
         $entry = $this->loadTelescopeEntries()->first();
 
-        $tags = DB::table('telescope_entries_tags')
+        $tags = DB::table('nxt.telescope_entries_tags')
             ->where('entry_uuid', $entry->getKey())
             ->pluck('tag')
             ->all();
